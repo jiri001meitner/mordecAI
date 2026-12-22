@@ -1,31 +1,36 @@
 # MORDECAI Roadmap
 
-**Status:** Draft  
+**Status:** Draft\
 **Planning style:** Capability-driven, not date-driven
 
-MORDECAI should advance by proving architectural claims in increasing order of difficulty.
+MORDECAI should advance by proving architectural claims in increasing order of
+difficulty.
 
-The roadmap deliberately puts distributed AI execution before transferable-token engineering, governance theater, or advanced cryptography.
+The roadmap deliberately puts distributed AI execution before transferable-token
+engineering, governance theater, or advanced cryptography.
 
----
+______________________________________________________________________
 
 ## North Star
 
-Build one shared intelligent system whose useful compute, memory, storage, and network capacity can be supplied by independent participants.
+Build one shared intelligent system whose useful compute, memory, storage, and
+network capacity can be supplied by independent participants.
 
 The decisive early milestone is:
 
-> **Multiple machines connected over real networks reliably execute one model that is presented to the user as one AI.**
+> **Multiple machines connected over real networks reliably execute one model
+> that is presented to the user as one AI.**
 
----
+______________________________________________________________________
 
-# Phase 0 — Repository and local skeleton
+## Phase 0 — Repository and local skeleton
 
-## Goal
+### Phase 0: Goal
 
-Create an implementation foundation that can evolve without immediately becoming a distributed monolith.
+Create an implementation foundation that can evolve without immediately becoming
+a distributed monolith.
 
-## Deliverables
+### Phase 0: Deliverables
 
 - repository layout;
 - build/test tooling;
@@ -38,7 +43,7 @@ Create an implementation foundation that can evolve without immediately becoming
 - structured logging;
 - CI.
 
-## Exit criteria
+### Phase 0: Exit criteria
 
 - two local node processes register capabilities;
 - scheduler sees both;
@@ -47,15 +52,15 @@ Create an implementation foundation that can evolve without immediately becoming
 - failure is visible in metrics/logs;
 - CI executes tests.
 
----
+______________________________________________________________________
 
-# Phase 1 — Distributed execution v0
+## Phase 1 — Distributed execution v0
 
-## Goal
+### Phase 1: Goal
 
 Execute useful work across machines over an actual network.
 
-## Deliverables
+### Phase 1: Deliverables
 
 - authenticated node connections;
 - QUIC or selected transport;
@@ -66,7 +71,7 @@ Execute useful work across machines over an actual network.
 - content-addressed object transfer;
 - execution receipts.
 
-## Tests
+### Tests
 
 - artificial latency;
 - bandwidth limiting;
@@ -75,21 +80,23 @@ Execute useful work across machines over an actual network.
 - corrupt objects;
 - stale node state.
 
-## Exit criteria
+### Phase 1: Exit criteria
 
-A task can be reliably scheduled between independent hosts and survive expected failure modes.
+A task can be reliably scheduled between independent hosts and survive expected
+failure modes.
 
----
+______________________________________________________________________
 
-# Phase 2 — Sharded model PoC
+## Phase 2 — Sharded model PoC
 
-## Goal
+### Phase 2: Goal
 
 Prove MORDECAI's central technical thesis.
 
-Run one model across multiple nodes such that no selected worker needs to hold the complete model in accelerator memory.
+Run one model across multiple nodes such that no selected worker needs to hold
+the complete model in accelerator memory.
 
-## Initial target
+### Initial target
 
 Illustrative development target:
 
@@ -103,7 +110,7 @@ OpenAI-compatible API
 
 The exact model size depends on available development hardware.
 
-## Deliverables
+### Phase 2: Deliverables
 
 - model manifest;
 - model shard objects;
@@ -115,7 +122,7 @@ The exact model size depends on available development hardware.
 - streamed generation;
 - stage replicas/failover.
 
-## Measure
+### Measure
 
 - time to first token;
 - tokens/s;
@@ -125,19 +132,20 @@ The exact model size depends on available development hardware.
 - cache hit ratio;
 - failure recovery time.
 
-## Exit criteria
+### Phase 2: Exit criteria
 
-A user sends one request to MORDECAI and receives a model response produced by a model physically partitioned across multiple nodes.
+A user sends one request to MORDECAI and receives a model response produced by
+a model physically partitioned across multiple nodes.
 
----
+______________________________________________________________________
 
-# Phase 3 — WAN-aware scheduler
+## Phase 3 — WAN-aware scheduler
 
-## Goal
+### Phase 3: Goal
 
 Stop treating every node as if it lived in the same rack.
 
-## Deliverables
+### Phase 3: Deliverables
 
 Scheduler considers:
 
@@ -152,7 +160,7 @@ Scheduler considers:
 
 Introduce logical swarms/regions.
 
-## Experiments
+### Experiments
 
 Compare:
 
@@ -161,19 +169,21 @@ Compare:
 - locality-aware placement;
 - latency/bandwidth-aware placement.
 
-## Exit criteria
+### Phase 3: Exit criteria
 
-Scheduler policy measurably improves end-to-end inference performance or reliability over naive placement.
+Scheduler policy measurably improves end-to-end inference performance or
+reliability over naive placement.
 
----
+______________________________________________________________________
 
-# Phase 4 — Hierarchical intelligence
+## Phase 4 — Hierarchical intelligence
 
-## Goal
+### Phase 4: Goal
 
-Make MORDECAI an orchestrated intelligence rather than only a distributed forward pass.
+Make MORDECAI an orchestrated intelligence rather than only a distributed
+forward pass.
 
-## Deliverables
+### Phase 4: Deliverables
 
 - task DAG;
 - Core planner interface;
@@ -200,19 +210,20 @@ Initial skill/knowledge target:
 - expose explicit skill permissions;
 - keep executable actions behind runtime/sandbox policy.
 
-## Exit criteria
+### Phase 4: Exit criteria
 
-A complex task is decomposed into multiple independent operations, executed in parallel where useful, verified, and synthesized into one answer.
+A complex task is decomposed into multiple independent operations, executed in
+parallel where useful, verified, and synthesized into one answer.
 
----
+______________________________________________________________________
 
-# Phase 5 — Permissionless alpha
+## Phase 5 — Permissionless alpha
 
-## Goal
+### Phase 5: Goal
 
 Allow unknown contributors to join without trusting their claims or results.
 
-## Deliverables
+### Phase 5: Deliverables
 
 - public node onboarding;
 - node identity;
@@ -225,19 +236,20 @@ Allow unknown contributors to join without trusting their claims or results.
 - signed receipts;
 - abuse controls.
 
-## Exit criteria
+### Phase 5: Exit criteria
 
-An untrusted node can join and perform useful work without the scheduler blindly trusting its self-reported capability or result.
+An untrusted node can join and perform useful work without the scheduler blindly
+trusting its self-reported capability or result.
 
----
+______________________________________________________________________
 
-# Phase 6 — Heterogeneous resource fabric
+## Phase 6 — Heterogeneous resource fabric
 
-## Goal
+### Phase 6: Goal
 
 Use more than GPUs.
 
-## CPU
+### CPU
 
 Add workloads such as:
 
@@ -248,7 +260,7 @@ Add workloads such as:
 - compilation/testing;
 - orchestration helpers.
 
-## RAM
+### RAM
 
 Add:
 
@@ -256,7 +268,7 @@ Add:
 - KV/cache experiments;
 - regional memory service.
 
-## Storage
+### Storage
 
 Add:
 
@@ -266,7 +278,7 @@ Add:
 - repair;
 - possession verification.
 
-## Network
+### Network
 
 Add:
 
@@ -274,7 +286,7 @@ Add:
 - model distribution caches;
 - topology measurements.
 
-## NPU/mobile
+### NPU/mobile
 
 Add:
 
@@ -285,17 +297,19 @@ Add:
 - speculative decoding;
 - device policy.
 
-## Exit criteria
+### Phase 6: Exit criteria
 
-The scheduler can allocate different task types to materially different resource classes.
+The scheduler can allocate different task types to materially different resource
+classes.
 
----
+______________________________________________________________________
 
-# Phase 7 — Compute Credit accounting
+## Phase 7 — Compute Credit accounting
 
-## Goal
+### Phase 7: Goal
 
-Translate measured and sufficiently verified AI work into internal MORDECAI Compute Credits.
+Translate measured and sufficiently verified AI work into internal MORDECAI
+Compute Credits.
 
 Compute Credits in this phase are:
 
@@ -306,9 +320,10 @@ Compute Credits in this phase are:
 - not exchangeable by the protocol;
 - stored in conventional accounting infrastructure.
 
-Do not launch a transferable token merely because the database has acquired a `balance` column.
+Do not launch a transferable token merely because the database has acquired
+a `balance` column.
 
-## Deliverables
+### Phase 7: Deliverables
 
 - resource/work measurement;
 - work receipts;
@@ -319,9 +334,10 @@ Do not launch a transferable token merely because the database has acquired a `b
 - replay/double-credit prevention;
 - economic telemetry.
 
-## Research requirement
+### Research requirement
 
-General trustless verification of heterogeneous neural-network computation remains an open research problem.
+General trustless verification of heterogeneous neural-network computation
+remains an open research problem.
 
 Phase 7 must document which workload classes are:
 
@@ -332,22 +348,22 @@ Phase 7 must document which workload classes are:
 - statistically checked;
 - not yet safely creditable in a permissionless environment.
 
-## Exit criteria
+### Phase 7: Exit criteria
 
-The network can explain why each participant was credited or debited from auditable work records, and the limits of the verification method are explicit.
+The network can explain why each participant was credited or debited from
+auditable work records, and the limits of the verification method are explicit.
 
+______________________________________________________________________
 
----
+## Phase 8 — Economic and regulatory research
 
-# Phase 8 — Economic and regulatory research
-
-## Goal
+### Phase 8: Goal
 
 Determine whether MORDECAI needs any transferable economic asset at all.
 
 The working system continues to use internal Compute Credits.
 
-## Research
+### Research
 
 Evaluate:
 
@@ -360,24 +376,25 @@ Evaluate:
 - legal and regulatory classification;
 - operational and governance consequences.
 
-Possible future mechanisms may include conventional payments, external settlement systems, or a blockchain-based asset, but none is assumed.
+Possible future mechanisms may include conventional payments, external
+settlement systems, or a blockchain-based asset, but none is assumed.
 
-## Exit criteria
+### Phase 8: Exit criteria
 
 No implementation milestone requires a token.
 
-A transferable asset proceeds only after there is a demonstrated technical need, credible verification model, and appropriate legal/regulatory review.
+A transferable asset proceeds only after there is a demonstrated technical need,
+credible verification model, and appropriate legal/regulatory review.
 
+______________________________________________________________________
 
----
+## Phase 9 — Continual learning
 
-# Phase 9 — Continual learning
-
-## Goal
+### Phase 9: Goal
 
 Allow MORDECAI to improve from experience safely.
 
-## Deliverables
+### Phase 9: Deliverables
 
 - experience schema;
 - consent/policy controls;
@@ -390,7 +407,7 @@ Allow MORDECAI to improve from experience safely.
 - promotion;
 - rollback.
 
-## Model cadence
+### Model cadence
 
 Potential pattern:
 
@@ -402,19 +419,20 @@ specialists          days
 core                 longer controlled cycles
 ```
 
-## Exit criteria
+### Phase 9: Exit criteria
 
-A candidate specialist or Core version can be trained from approved experience, evaluated against the current version, promoted, and rolled back reproducibly.
+A candidate specialist or Core version can be trained from approved experience,
+evaluated against the current version, promoted, and rolled back reproducibly.
 
----
+______________________________________________________________________
 
-# Phase 10 — Privacy overlay
+## Phase 10 — Privacy overlay
 
-## Goal
+### Phase 10: Goal
 
 Reduce information available to individual workers and network observers.
 
-## Deliverables
+### Phase 10: Deliverables
 
 - relay topology;
 - hidden direct relationships;
@@ -424,19 +442,22 @@ Reduce information available to individual workers and network observers.
 - randomized placement;
 - metadata measurement.
 
-## Exit criteria
+### Phase 10: Exit criteria
 
-A worker can execute selected jobs while learning materially less about user identity, global task context, and neighboring topology than in the standard execution mode.
+A worker can execute selected jobs while learning materially less about user
+identity, global task context, and neighboring topology than in the standard
+execution mode.
 
----
+______________________________________________________________________
 
-# Phase 11 — Dark Compute research
+## Phase 11 — Dark Compute research
 
-## Goal
+### Phase 11: Goal
 
-Explore cryptographic execution in which individual contributors do not receive useful plaintext model/task state.
+Explore cryptographic execution in which individual contributors do not receive
+useful plaintext model/task state.
 
-## Research tracks
+### Research tracks
 
 - secret-shared activations;
 - secret-shared weights;
@@ -448,7 +469,7 @@ Explore cryptographic execution in which individual contributors do not receive 
 - unlinkable work accounting;
 - hybrid FHE/MPC.
 
-## Required measurements
+### Required measurements
 
 For every mechanism:
 
@@ -460,19 +481,20 @@ For every mechanism:
 - failure recovery;
 - information leakage.
 
-## Exit criteria
+### Phase 11: Exit criteria
 
 No fixed production exit criterion yet.
 
 This phase is research and must be benchmark-driven.
 
----
+______________________________________________________________________
 
-# Phase 12 — Control-plane decentralization
+## Phase 12 — Control-plane decentralization
 
-## Goal
+### Phase 12: Goal
 
-Reduce reliance on privileged central scheduling and registry infrastructure without sacrificing performance.
+Reduce reliance on privileged central scheduling and registry infrastructure
+without sacrificing performance.
 
 Possible directions:
 
@@ -485,17 +507,18 @@ Possible directions:
 
 Decentralization is not measured by the number of microservices.
 
-## Exit criteria
+### Phase 12: Exit criteria
 
-A defined control-plane failure or operator compromise no longer represents a global single point of control for the targeted function.
+A defined control-plane failure or operator compromise no longer represents
+a global single point of control for the targeted function.
 
----
+______________________________________________________________________
 
-# Cross-cutting tracks
+## Cross-cutting tracks
 
 Some work runs across all phases.
 
-## Security
+### Security
 
 - fuzzing;
 - dependency review;
@@ -504,7 +527,7 @@ Some work runs across all phases.
 - threat-model updates;
 - incident response.
 
-## Observability
+### Observability
 
 - metrics;
 - tracing;
@@ -512,7 +535,7 @@ Some work runs across all phases.
 - network telemetry;
 - public aggregate dashboard.
 
-## Developer experience
+### Developer experience
 
 - reproducible dev environment;
 - test clusters;
@@ -520,17 +543,18 @@ Some work runs across all phases.
 - protocol inspection tools;
 - documentation.
 
-## Compatibility
+### Compatibility
 
 - OpenAI-compatible API where practical;
 - multiple accelerator backends;
 - protocol version negotiation.
 
----
+______________________________________________________________________
 
-# Things deliberately postponed
+## Things deliberately postponed
 
-Until distributed inference is proven, avoid spending major engineering effort on:
+Until distributed inference is proven, avoid spending major engineering effort
+on:
 
 - custom blockchain or transferable token;
 - elaborate DAO governance;
@@ -541,11 +565,12 @@ Until distributed inference is proven, avoid spending major engineering effort o
 - production MPC transformer inference;
 - dozens of model modalities.
 
-The project already contains enough hard problems. We do not need to collect them like Pokémon.
+The project already contains enough hard problems. We do not need to collect
+them like Pokémon.
 
----
+______________________________________________________________________
 
-# First concrete milestone
+## First concrete milestone
 
 The immediate engineering milestone is:
 

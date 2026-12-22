@@ -2,15 +2,23 @@
 
 > **MORDECAI** — One intelligence. Powered by everyone.
 
-MORDECAI is a permissionless distributed AI network designed to operate a shared intelligent system across heterogeneous hardware contributed by independent participants.
+MORDECAI is a permissionless distributed AI network designed to operate a shared
+intelligent system across heterogeneous hardware contributed by independent
+participants.
 
 The public product is **AI**, not infrastructure rental.
 
-Users interact with one AI system through chat, research, coding, analysis, creation, and API interfaces. Under the hood, MORDECAI assembles CPU, GPU, NPU, RAM, storage, and network resources from many contributors into a distributed execution fabric capable of hosting models that may be too large for any single participant to run alone.
+Users interact with one AI system through chat, research, coding, analysis,
+creation, and API interfaces. Under the hood, MORDECAI assembles CPU, GPU, NPU,
+RAM, storage, and network resources from many contributors into a distributed
+execution fabric capable of hosting models that may be too large for any single
+participant to run alone.
 
-The long-term goal is a shared, continuously improving intelligence whose compute, memory, storage, orchestration, and learning infrastructure are distributed across the network.
+The long-term goal is a shared, continuously improving intelligence whose
+compute, memory, storage, orchestration, and learning infrastructure are
+distributed across the network.
 
----
+______________________________________________________________________
 
 ## 1. Design Goals
 
@@ -35,7 +43,8 @@ Users request intelligence:
 - solve a complex task
 - call an API
 
-The scheduler and orchestration layers decide how much infrastructure is required.
+The scheduler and orchestration layers decide how much infrastructure is
+required.
 
 ### 1.2 Permissionless participation
 
@@ -50,13 +59,15 @@ Anyone may contribute compatible resources:
 - cryptographic compute
 - combinations of the above
 
-A contributor may provide a phone, laptop, workstation, server, rack, or datacenter cluster.
+A contributor may provide a phone, laptop, workstation, server, rack, or
+datacenter cluster.
 
 ### 1.3 Models larger than any individual participant
 
 The core AI should not require any single node to possess the complete model.
 
-Weights, experts, caches, checkpoints, and runtime state may be sharded across multiple nodes.
+Weights, experts, caches, checkpoints, and runtime state may be sharded across
+multiple nodes.
 
 ### 1.4 Heterogeneous by design
 
@@ -86,13 +97,15 @@ The system should minimize how much any participant can learn about:
 - neighboring workers
 - global topology
 
-No individual contributor should need enough information to reconstruct the complete prompt, response, or model.
+No individual contributor should need enough information to reconstruct the
+complete prompt, response, or model.
 
 ### 1.6 Useful-work economy
 
 Users spend internal MORDECAI Compute Credits to consume intelligence.
 
-Contributors earn Compute Credits by providing useful work or resources accepted by the network.
+Contributors earn Compute Credits by providing useful work or resources accepted
+by the network.
 
 A user may therefore be:
 
@@ -100,27 +113,33 @@ A user may therefore be:
 - approximately neutral
 - a net contributor
 
-The economy exists to allocate AI capacity, not to turn the system into a hardware marketplace.
+The economy exists to allocate AI capacity, not to turn the system into
+a hardware marketplace.
 
-For v0, Compute Credits are internal, non-transferable accounting units. They are not cryptocurrency, are not blockchain tokens, are not user-to-user transferable, and do not require wallets. Any future transferable asset or blockchain settlement mechanism is outside the v0 architecture and requires separate technical, economic, legal, and regulatory design.
+For v0, Compute Credits are internal, non-transferable accounting units. They
+are not cryptocurrency, are not blockchain tokens, are not user-to-user
+transferable, and do not require wallets. Any future transferable asset or
+blockchain settlement mechanism is outside the v0 architecture and requires
+separate technical, economic, legal, and regulatory design.
 
 ### 1.7 Continuous improvement without uncontrolled self-modification
 
-MORDECAI should learn from completed work, but production models must not directly rewrite themselves from arbitrary user traffic.
+MORDECAI should learn from completed work, but production models must not
+directly rewrite themselves from arbitrary user traffic.
 
 Learning is gated through:
 
 1. experience capture
-2. data filtering
-3. training
-4. evaluation
-5. candidate comparison
-6. controlled promotion
-7. rollback capability
+1. data filtering
+1. training
+1. evaluation
+1. candidate comparison
+1. controlled promotion
+1. rollback capability
 
----
+______________________________________________________________________
 
-# 2. High-Level Architecture
+## 2. High-Level Architecture
 
 ```text
                            ┌───────────────────────────┐
@@ -165,13 +184,14 @@ Learning is gated through:
              nodes        nodes         nodes        nodes        nodes
 ```
 
----
+______________________________________________________________________
 
-# 3. System Layers
+## 3. System Layers
 
-MORDECAI is divided into logical layers. Implementations may combine components during early development, but the boundaries should remain explicit.
+MORDECAI is divided into logical layers. Implementations may combine components
+during early development, but the boundaries should remain explicit.
 
-## 3.1 User Layer
+### 3.1 User Layer
 
 The primary interfaces expose intelligence rather than infrastructure.
 
@@ -193,9 +213,9 @@ Possible user-selectable execution profiles:
 
 These profiles represent inference-time budget, not specific hardware.
 
----
+______________________________________________________________________
 
-## 3.2 Intelligence Gateway
+### 3.2 Intelligence Gateway
 
 The gateway accepts requests and converts them into internal work.
 
@@ -215,9 +235,9 @@ Responsibilities:
 
 The gateway must not expose physical worker topology to users.
 
----
+______________________________________________________________________
 
-# 4. MORDECAI Core
+## 4. MORDECAI Core
 
 The Core is the primary reasoning system.
 
@@ -233,9 +253,10 @@ It is responsible for:
 - comparing candidate answers
 - synthesizing the final result
 
-The Core is conceptually one AI, even when its model state is physically distributed.
+The Core is conceptually one AI, even when its model state is physically
+distributed.
 
-## 4.1 Core model placement
+### 4.1 Core model placement
 
 The Core may use a combination of:
 
@@ -246,13 +267,15 @@ The Core may use a combination of:
 - distributed model shard caching
 - host RAM / accelerator VRAM hierarchy
 
-Fine-grained tensor parallelism over arbitrary WAN links should be avoided wherever possible.
+Fine-grained tensor parallelism over arbitrary WAN links should be avoided
+wherever possible.
 
-WAN-aware execution should favor larger computational stages with less communication.
+WAN-aware execution should favor larger computational stages with less
+communication.
 
----
+______________________________________________________________________
 
-# 5. Hierarchical Intelligence
+## 5. Hierarchical Intelligence
 
 MORDECAI should not spend its largest model on every arithmetic operation.
 
@@ -289,7 +312,7 @@ Specialists may be:
 
 The orchestrator may launch multiple independent solvers for the same problem.
 
-## 5.1 Skills layer
+### 5.1 Skills layer
 
 Skills represent reusable capabilities available to the Core and orchestrator.
 
@@ -302,15 +325,19 @@ Examples include:
 - domain-specific execution recipes;
 - specialist invocation patterns.
 
-A skill should define its inputs, outputs, requirements, permissions, and failure behavior.
+A skill should define its inputs, outputs, requirements, permissions, and
+failure behavior.
 
-Skills are orchestration/runtime definitions, not a mechanism for bypassing the scheduler or sandbox. Installing or retrieving a skill must not automatically grant it arbitrary code execution or access to contributor hosts.
+Skills are orchestration/runtime definitions, not a mechanism for bypassing the
+scheduler or sandbox. Installing or retrieving a skill must not automatically
+grant it arbitrary code execution or access to contributor hosts.
 
 Repository-managed skill definitions live under `skills/`.
 
-## 5.2 Knowledge layer
+### 5.2 Knowledge layer
 
-Knowledge represents information MORDECAI can retrieve and use without forcing every fact into model weights.
+Knowledge represents information MORDECAI can retrieve and use without forcing
+every fact into model weights.
 
 The knowledge layer may contain or reference:
 
@@ -325,9 +352,14 @@ The knowledge layer may contain or reference:
 
 Repository-managed definitions and small static assets live under `knowledge/`.
 
-Large datasets, embeddings, vector indexes, private user material, and mutable runtime state should live in the storage layer rather than Git. The repository should reference those objects through manifests or content-addressed identifiers where practical.
+Large datasets, embeddings, vector indexes, private user material, and mutable
+runtime state should live in the storage layer rather than Git. The repository
+should reference those objects through manifests or content-addressed
+identifiers where practical.
 
-Knowledge is untrusted input unless explicitly classified otherwise. Retrieved content cannot grant itself tool permissions, execute arbitrary code, or override higher-level policy.
+Knowledge is untrusted input unless explicitly classified otherwise. Retrieved
+content cannot grant itself tool permissions, execute arbitrary code, or
+override higher-level policy.
 
 Conceptually:
 
@@ -346,10 +378,9 @@ Conceptually:
                      Execution Fabric
 ```
 
+______________________________________________________________________
 
----
-
-# 6. Task Graph
+## 6. Task Graph
 
 Complex user requests are represented as a DAG.
 
@@ -392,11 +423,11 @@ A task node should contain:
 - verification policy
 - result hash
 
----
+______________________________________________________________________
 
-# 7. Distributed Model Architecture
+## 7. Distributed Model Architecture
 
-## 7.1 Weight sharding
+### 7.1 Weight sharding
 
 No requirement exists for any worker to hold the complete model.
 
@@ -413,7 +444,7 @@ Possible partitioning strategies:
 
 Each shard may have multiple replicas.
 
-## 7.2 Mixture of Experts
+### 7.2 Mixture of Experts
 
 MoE is particularly attractive for MORDECAI because:
 
@@ -423,9 +454,10 @@ MoE is particularly attractive for MORDECAI because:
 - specialist nodes may host specific expert families
 - expert placement can follow geography and hardware type
 
-Routing itself must avoid leaking semantic information where privacy tiers require opacity.
+Routing itself must avoid leaking semantic information where privacy tiers
+require opacity.
 
-## 7.3 Pipeline execution
+### 7.3 Pipeline execution
 
 A simplified inference path:
 
@@ -452,15 +484,16 @@ Microbatching is used to increase throughput.
 
 The scheduler should group compatible sessions where possible.
 
----
+______________________________________________________________________
 
-# 8. Resource Fabric
+## 8. Resource Fabric
 
-The distributed machine is an implementation detail of MORDECAI, not the user-facing product.
+The distributed machine is an implementation detail of MORDECAI, not the
+user-facing product.
 
 Resources are represented abstractly.
 
-## 8.1 Resource classes
+### 8.1 Resource classes
 
 Initial resource classes:
 
@@ -489,9 +522,9 @@ Examples:
 - NVMe node → persistent_storage
 - high-bandwidth relay → network_bandwidth
 
----
+______________________________________________________________________
 
-# 9. Node Architecture
+## 9. Node Architecture
 
 A contributor runs a MORDECAI Node.
 
@@ -547,9 +580,9 @@ policy:
   max_bandwidth_mbps: 500
 ```
 
----
+______________________________________________________________________
 
-# 10. Mobile Participation
+## 10. Mobile Participation
 
 Phones and tablets are first-class contributors.
 
@@ -578,11 +611,12 @@ Recommended user controls:
 - idle-only mode
 - scheduled participation
 
-Mobile devices should receive tasks suited to their energy and connectivity profile.
+Mobile devices should receive tasks suited to their energy and connectivity
+profile.
 
----
+______________________________________________________________________
 
-# 11. Memory Hierarchy
+## 11. Memory Hierarchy
 
 WAN memory is not RAM.
 
@@ -607,15 +641,16 @@ The runtime should use:
 - eviction policies
 - immutable content addressing
 
-Remote memory should expose object/tensor semantics rather than transparent CPU load/store semantics.
+Remote memory should expose object/tensor semantics rather than transparent CPU
+load/store semantics.
 
----
+______________________________________________________________________
 
-# 12. Distributed Storage
+## 12. Distributed Storage
 
 MORDECAI should be object-first, not POSIX-first.
 
-## 12.1 Content addressing
+### 12.1 Content addressing
 
 Objects are identified by cryptographic digest.
 
@@ -638,7 +673,7 @@ Possible object types:
 - evaluation artifact
 - software runtime image
 
-## 12.2 Reliability
+### 12.2 Reliability
 
 Storage may use:
 
@@ -657,7 +692,7 @@ Illustrative erasure profile:
 
 This is a policy choice, not a fixed requirement.
 
-## 12.3 Namespace
+### 12.3 Namespace
 
 A human-readable virtual namespace may exist above immutable objects:
 
@@ -674,9 +709,9 @@ A human-readable virtual namespace may exist above immutable objects:
 
 Internally, mutable namespace entries resolve to immutable object hashes.
 
----
+______________________________________________________________________
 
-# 13. Network Topology
+## 13. Network Topology
 
 MORDECAI should use an overlay network optimized for:
 
@@ -699,9 +734,9 @@ The system should distinguish:
 - accounting receipts
 - privacy relays
 
----
+______________________________________________________________________
 
-# 14. Scheduler
+## 14. Scheduler
 
 The scheduler is one of the critical components of MORDECAI.
 
@@ -725,7 +760,8 @@ Inputs may include:
 - expected execution time
 - energy/cost score
 
-The scheduler should prefer clusters with high local bandwidth for communication-heavy work.
+The scheduler should prefer clusters with high local bandwidth for
+communication-heavy work.
 
 Example:
 
@@ -744,15 +780,15 @@ Example:
 
 A datacenter with eight connected GPUs may be treated as one logical worker.
 
----
+______________________________________________________________________
 
-# 15. Privacy Architecture
+## 15. Privacy Architecture
 
 Privacy is a protocol property, not merely a terms-of-service promise.
 
 MORDECAI should support multiple privacy tiers.
 
-## 15.1 Standard
+### 15.1 Standard
 
 - encrypted transport
 - pseudonymous workers
@@ -760,7 +796,7 @@ MORDECAI should support multiple privacy tiers.
 - minimal logs
 - job isolation
 
-## 15.2 Private
+### 15.2 Private
 
 Adds:
 
@@ -772,7 +808,7 @@ Adds:
 - reduced metadata
 - randomized scheduling
 
-## 15.3 Dark Compute
+### 15.3 Dark Compute
 
 Long-term target.
 
@@ -787,11 +823,12 @@ Adds:
 
 Security goal:
 
-> No individual contributor has enough information to reconstruct the prompt, response, or complete model.
+> No individual contributor has enough information to reconstruct the prompt,
+> response, or complete model.
 
----
+______________________________________________________________________
 
-# 16. Compute Cells
+## 16. Compute Cells
 
 Sensitive operations may execute inside multi-party compute cells.
 
@@ -821,13 +858,14 @@ X = X1 + X2 + X3 mod p
 
 Each individual share should reveal no useful information about `X`.
 
-Multiplication requires MPC protocols such as preprocessed multiplication triples or equivalent techniques.
+Multiplication requires MPC protocols such as preprocessed multiplication
+triples or equivalent techniques.
 
 This layer is research-heavy and should not block the earliest PoC.
 
----
+______________________________________________________________________
 
-# 17. Threat Model
+## 17. Threat Model
 
 MORDECAI must assume some participants are malicious.
 
@@ -864,23 +902,23 @@ The architecture therefore combines:
 - privacy routing
 - threshold trust
 
----
+______________________________________________________________________
 
-# 18. Work Verification
+## 18. Work Verification
 
 Contributors are rewarded for verified useful work, not self-reported activity.
 
 Possible verification strategies:
 
-## 18.1 Redundant execution
+### 18.1 Redundant execution
 
 Run selected jobs on independent nodes and compare outputs.
 
-## 18.2 Challenge jobs
+### 18.2 Challenge jobs
 
 Inject known or partially known workloads.
 
-## 18.3 Deterministic verification
+### 18.3 Deterministic verification
 
 Suitable for:
 
@@ -890,23 +928,26 @@ Suitable for:
 - some preprocessing
 - storage proofs
 
-## 18.4 Statistical verification
+### 18.4 Statistical verification
 
 Suitable for model inference where exact bitwise equality may not be reliable.
 
-## 18.5 Reputation
+### 18.5 Reputation
 
 Track long-term correctness and availability.
 
-Reputation should not map trivially to a public wallet identity when privacy is required.
+Reputation should not map trivially to a public wallet identity when privacy is
+required.
 
----
+______________________________________________________________________
 
-# 19. Accounting and Compute Credits
+## 19. Accounting and Compute Credits
 
-MORDECAI v0 uses internal **Compute Credits** to account for contribution and AI consumption.
+MORDECAI v0 uses internal **Compute Credits** to account for contribution and AI
+consumption.
 
-A Compute Credit is an internal, non-transferable accounting unit. It is not a cryptocurrency or blockchain token.
+A Compute Credit is an internal, non-transferable accounting unit. It is not
+a cryptocurrency or blockchain token.
 
 Conceptually:
 
@@ -935,11 +976,13 @@ The accounting system should record:
 - user consumption;
 - immutable audit history.
 
-A work receipt is evidence used by accounting. A receipt is not automatically proof that arbitrary heterogeneous neural-network computation was correct.
+A work receipt is evidence used by accounting. A receipt is not automatically
+proof that arbitrary heterogeneous neural-network computation was correct.
 
-## 19.1 Verification is an open research problem
+### 19.1 Verification is an open research problem
 
-General trustless verification of heterogeneous AI computation is **not solved by the architecture**.
+General trustless verification of heterogeneous AI computation is **not solved
+by the architecture**.
 
 Different workloads permit different verification methods:
 
@@ -949,22 +992,29 @@ Different workloads permit different verification methods:
 - statistical checks may provide partial confidence;
 - specialized verifiers may exist for specific operations.
 
-GPU inference can vary across hardware, kernels, drivers, precision modes, and numerical implementations. Naive equality checks are therefore insufficient for many workloads, while tolerance-based comparison creates its own adversarial and economic questions.
+GPU inference can vary across hardware, kernels, drivers, precision modes, and
+numerical implementations. Naive equality checks are therefore insufficient for
+many workloads, while tolerance-based comparison creates its own adversarial and
+economic questions.
 
-Cryptographic proof systems and trusted hardware may be researched, but neither is assumed to provide a universal low-cost solution.
+Cryptographic proof systems and trusted hardware may be researched, but neither
+is assumed to provide a universal low-cost solution.
 
-For the controlled prototype, trusted development nodes are acceptable. Permissionless rewards require stronger workload-specific verification.
+For the controlled prototype, trusted development nodes are acceptable.
+Permissionless rewards require stronger workload-specific verification.
 
-## 19.2 No blockchain in v0
+### 19.2 No blockchain in v0
 
-MORDECAI v0 does not require a blockchain, wallet, transferable token, exchange, staking system, or on-chain settlement.
+MORDECAI v0 does not require a blockchain, wallet, transferable token, exchange,
+staking system, or on-chain settlement.
 
-A future settlement layer may be researched after the network has measured real distributed inference costs and developed credible useful-work verification.
+A future settlement layer may be researched after the network has measured real
+distributed inference costs and developed credible useful-work verification.
 
-Any future transferable economic asset requires separate technical, economic, legal, and regulatory review.
+Any future transferable economic asset requires separate technical, economic,
+legal, and regulatory review.
 
-
-# 20. Off-Chain Execution Accounting
+## 20. Off-Chain Execution Accounting
 
 Per-job blockchain transactions would be too expensive and slow.
 
@@ -1004,13 +1054,13 @@ It should not transport:
 - task graphs
 - filesystem operations
 
----
+______________________________________________________________________
 
-# 21. Identity
+## 21. Identity
 
 Different identity scopes should exist.
 
-## 21.1 User identity
+### 21.1 User identity
 
 May be:
 
@@ -1019,7 +1069,7 @@ May be:
 - pseudonymous
 - privacy-preserving credential based
 
-## 21.2 Node identity
+### 21.2 Node identity
 
 Used for:
 
@@ -1028,7 +1078,7 @@ Used for:
 - work receipts
 - reputation
 
-## 21.3 Economic identity
+### 21.3 Economic identity
 
 Should be separable from runtime identity where possible.
 
@@ -1045,11 +1095,12 @@ Future privacy mechanisms may include:
 - anonymous credentials
 - zero-knowledge proofs
 
----
+______________________________________________________________________
 
-# 22. Continual Learning
+## 22. Continual Learning
 
-MORDECAI should improve from real work without blindly training on all user content.
+MORDECAI should improve from real work without blindly training on all user
+content.
 
 The learning pipeline is:
 
@@ -1085,7 +1136,7 @@ Evaluation
         Production
 ```
 
-## 22.1 Experience records
+### 22.1 Experience records
 
 Useful experience may include:
 
@@ -1104,21 +1155,22 @@ Useful experience may include:
 
 Failure data is valuable.
 
-The system should learn not only what works, but what repeatedly wastes resources.
+The system should learn not only what works, but what repeatedly wastes
+resources.
 
----
+______________________________________________________________________
 
-# 23. Memory Types
+## 23. Memory Types
 
 MORDECAI should distinguish three forms of memory.
 
-## 23.1 Parametric memory
+### 23.1 Parametric memory
 
 Knowledge encoded in model weights.
 
 Slowest and most expensive to update.
 
-## 23.2 Semantic memory
+### 23.2 Semantic memory
 
 Explicit knowledge stores:
 
@@ -1131,7 +1183,7 @@ Explicit knowledge stores:
 
 Can update continuously.
 
-## 23.3 Episodic memory
+### 23.3 Episodic memory
 
 Experience from previous tasks:
 
@@ -1144,9 +1196,9 @@ Experience from previous tasks:
 
 This is central to continual improvement.
 
----
+______________________________________________________________________
 
-# 24. Training Strategy
+## 24. Training Strategy
 
 Different components may train at different cadences.
 
@@ -1164,9 +1216,9 @@ Training may use spare network capacity.
 
 Inference should usually have priority over non-urgent training.
 
----
+______________________________________________________________________
 
-# 25. Model Evolution
+## 25. Model Evolution
 
 Core updates should be evaluated competitively.
 
@@ -1203,9 +1255,9 @@ Evaluation should include:
 
 Every production promotion requires rollback capability.
 
----
+______________________________________________________________________
 
-# 26. Failure Handling
+## 26. Failure Handling
 
 Nodes are assumed to disappear.
 
@@ -1235,9 +1287,9 @@ Example:
        └──── failover
 ```
 
----
+______________________________________________________________________
 
-# 27. Observability
+## 27. Observability
 
 Public dashboards may expose aggregate system state.
 
@@ -1261,15 +1313,15 @@ Possible metrics:
 
 Privacy-sensitive topology must never be exposed directly.
 
----
+______________________________________________________________________
 
-# 28. Software Stack
+## 28. Software Stack
 
 The exact stack may evolve.
 
 A pragmatic initial stack:
 
-## Control plane
+### Control plane
 
 - Rust or Go
 - gRPC and/or QUIC
@@ -1278,7 +1330,7 @@ A pragmatic initial stack:
 - Prometheus
 - Grafana
 
-## AI runtime
+### AI runtime
 
 - Python
 - PyTorch
@@ -1286,14 +1338,14 @@ A pragmatic initial stack:
 - ONNX Runtime or vendor runtimes for edge/NPU
 - containerized worker workloads
 
-## Storage
+### Storage
 
 - content-addressed object layer
 - S3-compatible backing where useful
 - local NVMe/RAM caches
 - BLAKE3 or equivalent fast cryptographic hashing
 
-## Node sandbox
+### Node sandbox
 
 Candidates include:
 
@@ -1302,9 +1354,9 @@ Candidates include:
 - WebAssembly for suitable workloads
 - additional sandboxing for untrusted kernels
 
----
+______________________________________________________________________
 
-# 29. API Compatibility
+## 29. API Compatibility
 
 The initial public API should emulate common AI APIs where practical.
 
@@ -1328,15 +1380,15 @@ MORDECAI-specific extensions may include:
 
 The public API must remain independent of physical execution topology.
 
----
+______________________________________________________________________
 
-# 30. MVP / PoC
+## 30. MVP / PoC
 
 The first version does not need to solve the entire research problem.
 
 The goal is to prove the core architectural thesis.
 
-## Phase 0 — Local prototype
+### Phase 0 — Local prototype
 
 Build:
 
@@ -1350,7 +1402,7 @@ Build:
 
 Run across a small controlled cluster.
 
-## Phase 1 — Internet model sharding
+### Phase 1 — Internet model sharding
 
 Demonstrate one model whose weights do not fit on any individual worker.
 
@@ -1363,7 +1415,7 @@ Example target:
 - worker failure recovery
 - OpenAI-compatible API
 
-## Phase 2 — Specialist orchestration
+### Phase 2 — Specialist orchestration
 
 Add:
 
@@ -1374,7 +1426,7 @@ Add:
 - critic/verifier
 - Core synthesis
 
-## Phase 3 — Permissionless contributors
+### Phase 3 — Permissionless contributors
 
 Add:
 
@@ -1385,7 +1437,7 @@ Add:
 - contributor accounting
 - reputation
 
-## Phase 4 — Heterogeneous resources
+### Phase 4 — Heterogeneous resources
 
 Add:
 
@@ -1395,7 +1447,7 @@ Add:
 - mobile NPU workers
 - bandwidth relays
 
-## Phase 5 — Continual learning
+### Phase 5 — Continual learning
 
 Add:
 
@@ -1405,7 +1457,7 @@ Add:
 - distributed evaluation
 - safe promotion
 
-## Phase 6 — Advanced privacy
+### Phase 6 — Advanced privacy
 
 Add:
 
@@ -1416,9 +1468,9 @@ Add:
 - MPC compute cells
 - secret-shared execution experiments
 
----
+______________________________________________________________________
 
-# 31. Non-Goals
+## 31. Non-Goals
 
 MORDECAI is not primarily:
 
@@ -1432,9 +1484,9 @@ MORDECAI is not primarily:
 
 The distributed machine exists to operate one shared intelligent system.
 
----
+______________________________________________________________________
 
-# 32. Core Architectural Invariants
+## 32. Core Architectural Invariants
 
 The following should remain true as the implementation evolves.
 
@@ -1456,7 +1508,8 @@ The following should remain true as the implementation evolves.
 
 ### Invariant 5
 
-**No blockchain is required by MORDECAI v0, and no future blockchain may enter the inference datapath.**
+**No blockchain is required by MORDECAI v0, and no future blockchain may enter
+the inference datapath.**
 
 ### Invariant 6
 
@@ -1468,7 +1521,8 @@ The following should remain true as the implementation evolves.
 
 ### Invariant 8
 
-**Privacy must improve through protocol design rather than operator promises alone.**
+**Privacy must improve through protocol design rather than operator promises
+alone.**
 
 ### Invariant 9
 
@@ -1476,38 +1530,42 @@ The following should remain true as the implementation evolves.
 
 ### Invariant 10
 
-**The distributed compute fabric is internal infrastructure; MORDECAI itself is an AI system.**
+**The distributed compute fabric is internal infrastructure; MORDECAI itself is
+an AI system.**
 
 ### Invariant 11
 
-**Skills define capabilities and knowledge supplies information; neither automatically grants execution authority or bypasses runtime security boundaries.**
+**Skills define capabilities and knowledge supplies information; neither
+automatically grants execution authority or bypasses runtime security
+boundaries.**
 
----
+______________________________________________________________________
 
-# 33. Open Research Problems
+## 33. Open Research Problems
 
 Several parts of the long-term design remain active research areas.
 
 Most important:
 
 1. Efficient transformer inference over heterogeneous WAN links.
-2. Dynamic model partitioning under node churn.
-3. WAN-efficient MoE expert placement.
-4. Privacy-preserving expert routing.
-5. Efficient MPC transformer operations.
-6. Secret-shared KV cache.
-7. Anonymous useful-work accounting.
-8. Reliable verification of non-deterministic inference.
-9. Secure continual learning from distributed experience.
-10. Scheduling across GPU, NPU, CPU, RAM, storage, and network resources.
-11. Incentive compatibility under adversarial participation.
-12. Protecting model IP while maintaining a permissionless network.
+1. Dynamic model partitioning under node churn.
+1. WAN-efficient MoE expert placement.
+1. Privacy-preserving expert routing.
+1. Efficient MPC transformer operations.
+1. Secret-shared KV cache.
+1. Anonymous useful-work accounting.
+1. Reliable verification of non-deterministic inference.
+1. Secure continual learning from distributed experience.
+1. Scheduling across GPU, NPU, CPU, RAM, storage, and network resources.
+1. Incentive compatibility under adversarial participation.
+1. Protecting model IP while maintaining a permissionless network.
 
-MORDECAI should treat these as separable research tracks rather than blockers for the initial system.
+MORDECAI should treat these as separable research tracks rather than blockers
+for the initial system.
 
----
+______________________________________________________________________
 
-# 34. Project Structure
+## 34. Project Structure
 
 A possible repository layout:
 
@@ -1535,11 +1593,12 @@ mordecai/
 └── tests/
 ```
 
----
+______________________________________________________________________
 
-# 35. Architectural Summary
+## 35. Architectural Summary
 
-MORDECAI is a shared AI system backed by a permissionless global resource network.
+MORDECAI is a shared AI system backed by a permissionless global resource
+network.
 
 Its architecture separates:
 
@@ -1567,26 +1626,29 @@ The economy rewards useful contribution.
 
 The learning system improves models through controlled evaluation.
 
-The privacy architecture aims to prevent individual participants from reconstructing the user's work or the complete model.
+The privacy architecture aims to prevent individual participants from
+reconstructing the user's work or the complete model.
 
 The long-term objective is not merely to distribute computation.
 
 It is to build an intelligence that can exist because the network exists.
 
----
+______________________________________________________________________
 
-## Status
+### Status
 
-This document describes the intended architecture and research direction of MORDECAI.
+This document describes the intended architecture and research direction of
+MORDECAI.
 
 It is not a final protocol specification.
 
 Early implementations should prioritize:
 
 1. working inference,
-2. model sharding,
-3. failure tolerance,
-4. scheduling,
-5. useful-work accounting,
+1. model sharding,
+1. failure tolerance,
+1. scheduling,
+1. useful-work accounting,
 
-before attempting advanced cryptographic privacy or fully decentralized governance.
+before attempting advanced cryptographic privacy or fully decentralized
+governance.

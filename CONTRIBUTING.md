@@ -2,15 +2,18 @@
 
 Thank you for helping build MORDECAI.
 
-MORDECAI is an ambitious distributed-systems and AI project. Contributions are welcome, but architectural discipline matters: we are building one shared intelligent system backed by heterogeneous, permissionless resources—not a generic GPU marketplace with an AI-shaped sticker attached.
+MORDECAI is an ambitious distributed-systems and AI project. Contributions are
+welcome, but architectural discipline matters: we are building one shared
+intelligent system backed by heterogeneous, permissionless resources—not
+a generic GPU marketplace with an AI-shaped sticker attached.
 
 Before contributing, read:
 
 1. [`README.md`](README.md)
-2. [`ARCHITECTURE.md`](ARCHITECTURE.md)
-3. [`AGENTS.md`](AGENTS.md)
-4. [`docs/PROTOCOL.md`](docs/PROTOCOL.md)
-5. [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md)
+1. [`ARCHITECTURE.md`](ARCHITECTURE.md)
+1. [`AGENTS.md`](AGENTS.md)
+1. [`docs/PROTOCOL.md`](docs/PROTOCOL.md)
+1. [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md)
 
 ## Contribution principles
 
@@ -31,19 +34,20 @@ Do not silently redefine architectural invariants.
 Unless a task requires otherwise:
 
 1. correctness;
-2. testability;
-3. fault tolerance;
-4. observability;
-5. security;
-6. interoperability;
-7. performance;
-8. elegance.
+1. testability;
+1. fault tolerance;
+1. observability;
+1. security;
+1. interoperability;
+1. performance;
+1. elegance.
 
 ## Before opening a change
 
 Search existing issues and documentation.
 
-For significant features, open a design discussion before implementing large amounts of code, especially for:
+For significant features, open a design discussion before implementing large
+amounts of code, especially for:
 
 - wire protocol changes;
 - scheduler semantics;
@@ -71,7 +75,8 @@ git diff
 git commit
 ```
 
-Exact build and test commands will be documented once the initial implementation stack is committed.
+Exact build and test commands will be documented once the initial implementation
+stack is committed.
 
 ## Tests
 
@@ -130,7 +135,8 @@ Do not assume all nodes upgrade simultaneously.
 
 ## Security-sensitive changes
 
-For authentication, cryptography, sandboxing, privacy, identity, accounting, or untrusted-input processing, document:
+For authentication, cryptography, sandboxing, privacy, identity, accounting, or
+untrusted-input processing, document:
 
 - threat being addressed;
 - trust assumptions;
@@ -157,7 +163,8 @@ Do not commit large model weights or datasets directly to Git.
 
 Model and dataset contributions must have clear provenance and licensing.
 
-Training data must not be created from user data without an explicit applicable policy and authorization.
+Training data must not be created from user data without an explicit applicable
+policy and authorization.
 
 ## Commit messages
 
@@ -203,23 +210,30 @@ Repository agents must also follow [`AGENTS.md`](AGENTS.md).
 
 ## Licensing of contributions
 
-Unless explicitly stated otherwise for a specific component, source-code contributions are submitted under the repository's GNU Affero General Public License, version 3 or later (`AGPL-3.0-or-later`).
+Unless explicitly stated otherwise for a specific component, source-code
+contributions are submitted under the repository's GNU Affero General Public
+License, version 3 or later (`AGPL-3.0-or-later`).
 
-By submitting a contribution, you represent that you have the right to submit it under the applicable project license.
+By submitting a contribution, you represent that you have the right to submit it
+under the applicable project license.
 
 ### Future dual licensing
 
-The project may later evaluate a Contributor License Agreement (CLA) or another contribution-rights model if dual licensing becomes a concrete requirement.
+The project may later evaluate a Contributor License Agreement (CLA) or another
+contribution-rights model if dual licensing becomes a concrete requirement.
 
 No CLA is imposed by this document today.
 
-Do not assume that accepting an AGPL contribution automatically gives the project owner the right to relicense that contributor's copyright under arbitrary proprietary terms.
+Do not assume that accepting an AGPL contribution automatically gives the
+project owner the right to relicense that contributor's copyright under
+arbitrary proprietary terms.
 
 ## Code of conduct
 
 Treat other contributors professionally.
 
-Technical disagreement is expected. Personal attacks, harassment, threats, or deliberate sabotage are not acceptable.
+Technical disagreement is expected. Personal attacks, harassment, threats, or
+deliberate sabotage are not acceptable.
 
 A dedicated `CODE_OF_CONDUCT.md` may be added as the community grows.
 
@@ -229,4 +243,5 @@ For architecture questions, start with `ARCHITECTURE.md`.
 
 For protocol questions, start with `docs/PROTOCOL.md`.
 
-For security questions that could reveal a vulnerability, follow `SECURITY.md` rather than opening a public issue.
+For security questions that could reveal a vulnerability, follow `SECURITY.md`
+rather than opening a public issue.

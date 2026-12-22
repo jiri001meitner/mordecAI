@@ -1,19 +1,21 @@
 # MORDECAI Threat Model
 
-**Status:** Draft  
+**Status:** Draft\
 **Scope:** Architecture and early protocol
 
-MORDECAI is designed for a future in which independent participants contribute compute, memory, storage, and network resources.
+MORDECAI is designed for a future in which independent participants contribute
+compute, memory, storage, and network resources.
 
 Therefore:
 
 > A worker is not trusted merely because it successfully connected.
 
-This document identifies assets, adversaries, trust boundaries, threats, and intended mitigations.
+This document identifies assets, adversaries, trust boundaries, threats, and
+intended mitigations.
 
 It does not claim that all mitigations already exist.
 
----
+______________________________________________________________________
 
 ## 1. Security goals
 
@@ -32,11 +34,12 @@ MORDECAI aims to protect:
 
 Long-term privacy goal:
 
-> No individual contributor should have enough information to reconstruct the complete prompt, response, or model.
+> No individual contributor should have enough information to reconstruct the
+> complete prompt, response, or model.
 
 This is a design objective, not a claim about the initial PoC.
 
----
+______________________________________________________________________
 
 ## 2. Assets
 
@@ -78,7 +81,7 @@ This is a design objective, not a claim about the initial PoC.
 - bandwidth;
 - earned balance.
 
----
+______________________________________________________________________
 
 ## 3. Adversaries
 
@@ -99,7 +102,7 @@ Assume the existence of:
 
 Some adversaries may control many identities.
 
----
+______________________________________________________________________
 
 ## 4. Trust boundaries
 
@@ -127,7 +130,7 @@ The permissionless network is untrusted.
 
 Even inside the control plane, compromise must be considered.
 
----
+______________________________________________________________________
 
 ## 5. Worker threats
 
@@ -156,7 +159,7 @@ Mitigations include:
 - model sharding;
 - future secret sharing/MPC.
 
----
+______________________________________________________________________
 
 ## 6. Sybil attacks
 
@@ -178,7 +181,7 @@ Do not rely on IP address uniqueness as identity.
 
 NAT exists. IPv6 exists. Botnets also exist. Life is complicated.
 
----
+______________________________________________________________________
 
 ## 7. Incorrect computation
 
@@ -195,13 +198,19 @@ Mitigations depend on workload:
 - downstream consistency checks;
 - specialized verifiers.
 
-Verification cost should be lower than blindly duplicating all work where possible.
+Verification cost should be lower than blindly duplicating all work where
+possible.
 
-However, **general trustless verification of heterogeneous neural-network computation is an open research problem**. GPU/accelerator results may differ because of precision, kernels, drivers, hardware, and nondeterministic execution. Exact comparison is therefore not universally available, while tolerance-based comparison creates an adversarial acceptance boundary.
+However, **general trustless verification of heterogeneous neural-network
+computation is an open research problem**. GPU/accelerator results may differ
+because of precision, kernels, drivers, hardware, and nondeterministic
+execution. Exact comparison is therefore not universally available, while
+tolerance-based comparison creates an adversarial acceptance boundary.
 
-MORDECAI must not describe work verification as solved until a workload-specific mechanism has been implemented, benchmarked, and threat-modeled.
+MORDECAI must not describe work verification as solved until a workload-specific
+mechanism has been implemented, benchmarked, and threat-modeled.
 
----
+______________________________________________________________________
 
 ## 8. Model theft
 
@@ -225,9 +234,10 @@ Mitigations may include:
 - MPC;
 - monitoring unusual shard acquisition.
 
-A public open-weight model has different confidentiality requirements from a controlled Core model.
+A public open-weight model has different confidentiality requirements from
+a controlled Core model.
 
----
+______________________________________________________________________
 
 ## 9. Prompt and output disclosure
 
@@ -239,7 +249,8 @@ A pipeline worker may infer information from:
 - timing;
 - neighboring stages.
 
-Encrypted transport protects data in transit but does not protect plaintext from the endpoint performing ordinary computation.
+Encrypted transport protects data in transit but does not protect plaintext from
+the endpoint performing ordinary computation.
 
 Long-term mitigations:
 
@@ -253,7 +264,7 @@ Long-term mitigations:
 
 Privacy claims must state the relevant adversary.
 
----
+______________________________________________________________________
 
 ## 10. Metadata analysis
 
@@ -278,7 +289,7 @@ These impose real performance costs.
 
 Privacy tiers should make that trade-off explicit.
 
----
+______________________________________________________________________
 
 ## 11. Collusion
 
@@ -293,9 +304,10 @@ For a 3-party secret-sharing cell, document whether security assumes:
 
 Scheduler diversity is part of the security mechanism.
 
-Do not place all privacy-cell participants under one obvious operator when avoidable.
+Do not place all privacy-cell participants under one obvious operator when
+avoidable.
 
----
+______________________________________________________________________
 
 ## 12. Storage attacks
 
@@ -319,7 +331,7 @@ Mitigations:
 
 Never trust an object because the server said `200 OK`.
 
----
+______________________________________________________________________
 
 ## 13. Manifest attacks
 
@@ -340,7 +352,7 @@ Mitigations:
 - sandboxing;
 - digest verification.
 
----
+______________________________________________________________________
 
 ## 14. Node host compromise
 
@@ -368,7 +380,7 @@ Mitigations:
 
 Containerization alone is not a complete security boundary.
 
----
+______________________________________________________________________
 
 ## 15. Resource exhaustion
 
@@ -397,7 +409,7 @@ Mitigations:
 
 Validate before allocating whenever possible.
 
----
+______________________________________________________________________
 
 ## 16. Network attacks
 
@@ -421,7 +433,7 @@ Mitigations:
 - rate limits;
 - fuzzing.
 
----
+______________________________________________________________________
 
 ## 17. Scheduler attacks
 
@@ -444,9 +456,10 @@ Mitigations evolve over time:
 - decentralized/federated scheduling research;
 - privacy-preserving rendezvous.
 
-The initial centralized scheduler is a trust concentration and must be documented as such.
+The initial centralized scheduler is a trust concentration and must be
+documented as such.
 
----
+______________________________________________________________________
 
 ## 18. Accounting fraud
 
@@ -472,11 +485,12 @@ unique crediting
 
 A receipt must not be creditable twice.
 
----
+______________________________________________________________________
 
 ## 19. Compute Credit and future economic attacks
 
-MORDECAI v0 uses internal, non-transferable Compute Credits rather than a cryptocurrency or blockchain token.
+MORDECAI v0 uses internal, non-transferable Compute Credits rather than
+a cryptocurrency or blockchain token.
 
 Even an internal credit system can be attacked through:
 
@@ -488,18 +502,22 @@ Even an internal credit system can be attacked through:
 - accounting manipulation;
 - denial-of-service for economic advantage.
 
-Compute Credits must not be transferable between users in v0, and credit balances must not be treated as a cryptographic asset.
+Compute Credits must not be transferable between users in v0, and credit
+balances must not be treated as a cryptographic asset.
 
-Any future transferable token, blockchain settlement mechanism, staking system, or exchange integration requires a separate threat model and legal/regulatory review.
+Any future transferable token, blockchain settlement mechanism, staking system,
+or exchange integration requires a separate threat model and legal/regulatory
+review.
 
-Do not introduce transferable-token incentives before useful work can be measured and verified credibly.
+Do not introduce transferable-token incentives before useful work can be
+measured and verified credibly.
 
-
----
+______________________________________________________________________
 
 ## 20. Training poisoning
 
-A malicious user or worker may attempt to insert poisoned experience into future training.
+A malicious user or worker may attempt to insert poisoned experience into future
+training.
 
 Threats:
 
@@ -522,7 +540,7 @@ Mitigations:
 
 Production traffic must not directly update production weights.
 
----
+______________________________________________________________________
 
 ## 21. Model promotion compromise
 
@@ -536,13 +554,15 @@ Promotion requires:
 - audit trail;
 - rollback.
 
-Future governance may decentralize this process, but `everyone can push to production` is not decentralization. It is an incident.
+Future governance may decentralize this process, but
+`everyone can push to production` is not decentralization. It is an incident.
 
----
+______________________________________________________________________
 
 ## 22. Supply-chain attacks
 
-Dependencies, containers, model files, build systems, and release artifacts are attack surfaces.
+Dependencies, containers, model files, build systems, and release artifacts are
+attack surfaces.
 
 Mitigations:
 
@@ -555,7 +575,7 @@ Mitigations:
 - CI hardening;
 - minimal build permissions.
 
----
+______________________________________________________________________
 
 ## 23. Privacy tiers
 
@@ -563,7 +583,8 @@ Conceptual tiers:
 
 ### Standard
 
-Protect against passive transport observers and unnecessary worker knowledge where practical.
+Protect against passive transport observers and unnecessary worker knowledge
+where practical.
 
 ### Private
 
@@ -573,14 +594,15 @@ Add topology reduction, relays, padding/batching, and stronger job opacity.
 
 Research target using secret sharing/MPC and stronger metadata resistance.
 
-Do not advertise `Dark Compute` as production-secure before implementation and independent review.
+Do not advertise `Dark Compute` as production-secure before implementation and
+independent review.
 
----
+______________________________________________________________________
 
 ## 24. Trust matrix
 
 | Component | Initially trusted? | Long-term direction |
-|---|---|---|
+| -- | -- | -- |
 | User | No | No |
 | Worker | No | No |
 | Storage node | No | No |
@@ -592,7 +614,7 @@ Do not advertise `Dark Compute` as production-secure before implementation and i
 | Compute Credit accounting | Yes, initially | Auditable/verifiable |
 | Training pipeline | Yes | Auditable and gated |
 
----
+______________________________________________________________________
 
 ## 25. Security milestones
 
@@ -630,7 +652,7 @@ Do not advertise `Dark Compute` as production-secure before implementation and i
 - non-collusion scheduling;
 - anonymous accounting.
 
----
+______________________________________________________________________
 
 ## 26. What we do not claim
 
@@ -645,23 +667,23 @@ Early MORDECAI versions must not claim:
 
 Precise claims beat impressive adjectives.
 
----
+______________________________________________________________________
 
 ## 27. Security review checklist
 
 For every major subsystem ask:
 
 1. What is the asset?
-2. Who is the adversary?
-3. What does the adversary control?
-4. What data crosses the trust boundary?
-5. What is authenticated?
-6. What is confidential?
-7. What can be replayed?
-8. What is bounded?
-9. What happens on failure?
-10. What gets logged?
-11. Can two malicious parties collude?
-12. Can an economic incentive make the attack profitable?
+1. Who is the adversary?
+1. What does the adversary control?
+1. What data crosses the trust boundary?
+1. What is authenticated?
+1. What is confidential?
+1. What can be replayed?
+1. What is bounded?
+1. What happens on failure?
+1. What gets logged?
+1. Can two malicious parties collude?
+1. Can an economic incentive make the attack profitable?
 
 Update this document when the answers materially change.

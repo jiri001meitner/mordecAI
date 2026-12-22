@@ -2,17 +2,21 @@
 
 > **One intelligence. Powered by everyone.**
 
-MORDECAI is a permissionless distributed AI network designed to run a shared intelligent system on resources contributed by people around the world.
+MORDECAI is a permissionless distributed AI network designed to run a shared
+intelligent system on resources contributed by people around the world.
 
-Users consume **intelligence**, not rented hardware. Contributors provide CPU, GPU, NPU, RAM, storage, and network capacity. MORDECAI combines those resources into an execution fabric capable of running models and AI workloads that may be too large for any individual participant to operate alone.
+Users consume **intelligence**, not rented hardware. Contributors provide CPU,
+GPU, NPU, RAM, storage, and network capacity. MORDECAI combines those resources
+into an execution fabric capable of running models and AI workloads that may be
+too large for any individual participant to operate alone.
 
 The long-term goal is simple to describe and difficult to build:
 
 > **A global AI that exists because the network exists.**
 
----
+______________________________________________________________________
 
-## What is MORDECAI?
+## What MORDECAI is
 
 MORDECAI combines several ideas into one system:
 
@@ -26,13 +30,15 @@ MORDECAI combines several ideas into one system:
 - privacy-oriented execution;
 - controlled continual learning from real work.
 
-A user should never need to know whether a response used a GPU in Prague, an NPU in a phone, a RAM cache in Frankfurt, or twenty machines solving independent branches of the same problem.
+A user should never need to know whether a response used a GPU in Prague, an NPU
+in a phone, a RAM cache in Frankfurt, or twenty machines solving independent
+branches of the same problem.
 
 They ask MORDECAI.
 
 MORDECAI decides how to compute the answer.
 
----
+______________________________________________________________________
 
 ## The idea
 
@@ -85,11 +91,12 @@ The distributed machine is an implementation detail.
 
 **The product is the AI.**
 
----
+______________________________________________________________________
 
 ## One AI
 
-MORDECAI is not intended to become a decentralized catalog where every contributor hosts an independent chatbot.
+MORDECAI is not intended to become a decentralized catalog where every
+contributor hosts an independent chatbot.
 
 The network presents a common intelligent system.
 
@@ -108,7 +115,7 @@ The Core itself may be physically distributed across many machines.
 
 No individual contributor needs to possess the complete model.
 
----
+______________________________________________________________________
 
 ## Intelligence hierarchy
 
@@ -130,15 +137,18 @@ MORDECAI can delegate work:
 
 A difficult request may become a graph of smaller tasks.
 
-Multiple solvers can work independently on the same problem and MORDECAI can compare their results before producing an answer.
+Multiple solvers can work independently on the same problem and MORDECAI can
+compare their results before producing an answer.
 
-This makes inference-time compute a controllable resource rather than simply increasing the size of one forward pass.
+This makes inference-time compute a controllable resource rather than simply
+increasing the size of one forward pass.
 
----
+______________________________________________________________________
 
 ## Models larger than one machine
 
-A major design goal is the ability to operate a model that no individual contributor can run alone.
+A major design goal is the ability to operate a model that no individual
+contributor can run alone.
 
 Model state may be distributed using techniques such as:
 
@@ -178,9 +188,11 @@ request
  response
 ```
 
-MORDECAI is WAN-aware. Fine-grained communication across arbitrary Internet links is expensive, so execution should favor locality and larger computational stages where possible.
+MORDECAI is WAN-aware. Fine-grained communication across arbitrary Internet
+links is expensive, so execution should favor locality and larger computational
+stages where possible.
 
----
+______________________________________________________________________
 
 ## Anyone can contribute
 
@@ -205,15 +217,18 @@ A node might be:
 - a rack;
 - an entire datacenter.
 
-The scheduler cares about capabilities, locality, reliability, and current availability—not whether the hardware has a sufficiently expensive logo on the front.
+The scheduler cares about capabilities, locality, reliability, and current
+availability—not whether the hardware has a sufficiently expensive logo on the
+front.
 
----
+______________________________________________________________________
 
 ## Mobile devices
 
 Phones are not second-class nodes.
 
-Modern mobile devices contain surprisingly capable NPUs and highly energy-efficient compute.
+Modern mobile devices contain surprisingly capable NPUs and highly
+energy-efficient compute.
 
 MORDECAI may use them for workloads such as:
 
@@ -241,11 +256,12 @@ A mobile node should support policies such as:
 
 A billion small accelerators are an interesting machine.
 
----
+______________________________________________________________________
 
 ## Distributed storage
 
-MORDECAI uses an object-oriented distributed storage model rather than pretending that Internet latency is a particularly unfortunate DIMM.
+MORDECAI uses an object-oriented distributed storage model rather than
+pretending that Internet latency is a particularly unfortunate DIMM.
 
 Objects may include:
 
@@ -264,7 +280,8 @@ Objects are content-addressed:
 mordecai://blake3/<object-digest>
 ```
 
-The storage layer can use replication, erasure coding, geographic placement, caches, and periodic verification.
+The storage layer can use replication, erasure coding, geographic placement,
+caches, and periodic verification.
 
 A human-readable namespace may map onto immutable objects:
 
@@ -277,7 +294,7 @@ A human-readable namespace may map onto immutable objects:
 /ai/evaluation/
 ```
 
----
+______________________________________________________________________
 
 ## Memory hierarchy
 
@@ -294,17 +311,20 @@ L4  distributed NVMe
 L5  durable object storage
 ```
 
-Scheduling, prefetching, caching, and data locality are fundamental parts of the runtime.
+Scheduling, prefetching, caching, and data locality are fundamental parts of the
+runtime.
 
----
+______________________________________________________________________
 
 ## Privacy
 
-MORDECAI is designed for a hostile environment in which workers cannot automatically be trusted.
+MORDECAI is designed for a hostile environment in which workers cannot
+automatically be trusted.
 
 The long-term privacy goal is:
 
-> **No individual contributor should have enough information to reconstruct the complete prompt, response, or model.**
+> **No individual contributor should have enough information to reconstruct the
+> complete prompt, response, or model.**
 
 Planned privacy mechanisms include:
 
@@ -320,17 +340,22 @@ Planned privacy mechanisms include:
 - anonymous accounting;
 - zero-knowledge techniques where useful.
 
-Advanced privacy is a research track and should not prevent development of a functional distributed inference system first.
+Advanced privacy is a research track and should not prevent development of
+a functional distributed inference system first.
 
----
+______________________________________________________________________
 
 ## Useful work
 
 MORDECAI is not proof-of-work mining with an AI sticker glued to the case.
 
-Contributors should ultimately receive Compute Credits for **verified useful contribution**.
+Contributors should ultimately receive Compute Credits for **verified useful
+contribution**.
 
-**Important:** general trustless verification of heterogeneous neural-network computation is an open research problem. Early MORDECAI versions therefore use trusted development nodes and limited verification methods rather than claiming this problem is solved.
+**Important:** general trustless verification of heterogeneous neural-network
+computation is an open research problem. Early MORDECAI versions therefore use
+trusted development nodes and limited verification methods rather than claiming
+this problem is solved.
 
 Verification may include:
 
@@ -346,11 +371,12 @@ Simply claiming to own an H100 does not constitute work.
 
 The network rewards results and useful availability.
 
----
+______________________________________________________________________
 
 ## Compute Credits
 
-MORDECAI v0 uses **Compute Credits**, an internal, non-transferable accounting unit.
+MORDECAI v0 uses **Compute Credits**, an internal, non-transferable accounting
+unit.
 
 Compute Credits are used to measure two things:
 
@@ -370,7 +396,9 @@ verified contribution
      AI usage
 ```
 
-A contributor may earn Compute Credits by providing useful work or resources accepted by the network. A user spends Compute Credits when consuming MORDECAI services.
+A contributor may earn Compute Credits by providing useful work or resources
+accepted by the network. A user spends Compute Credits when consuming MORDECAI
+services.
 
 For the initial system, Compute Credits are deliberately simple:
 
@@ -381,18 +409,21 @@ For the initial system, Compute Credits are deliberately simple:
 - they are not designed for trading or exchange;
 - they do not require a wallet.
 
-The purpose of the credit system is to measure and test the real economics of distributed AI before introducing a transferable asset.
+The purpose of the credit system is to measure and test the real economics of
+distributed AI before introducing a transferable asset.
 
-Any future token, blockchain settlement mechanism, or externally transferable economic asset is a separate research, legal, and regulatory design decision.
+Any future token, blockchain settlement mechanism, or externally transferable
+economic asset is a separate research, legal, and regulatory design decision.
 
-
----
+______________________________________________________________________
 
 ## Blockchain and transferable assets
 
 Blockchain is **not part of MORDECAI v0**.
 
-The initial system uses internal Compute Credits and conventional accounting. No blockchain operation is required for inference, scheduling, object transfer, work receipts, or credit balances.
+The initial system uses internal Compute Credits and conventional accounting. No
+blockchain operation is required for inference, scheduling, object transfer,
+work receipts, or credit balances.
 
 A future settlement layer may be researched only after:
 
@@ -402,16 +433,17 @@ A future settlement layer may be researched only after:
 - the credit economy has real operating data;
 - legal and regulatory requirements have been reviewed.
 
-Even if a blockchain is introduced later, it must remain outside the inference datapath.
+Even if a blockchain is introduced later, it must remain outside the inference
+datapath.
 
-
----
+______________________________________________________________________
 
 ## MORDECAI learns
 
 The network should improve from the work it performs.
 
-That does **not** mean immediately backpropagating every conversation into the production model.
+That does **not** mean immediately backpropagating every conversation into the
+production model.
 
 The intended loop is:
 
@@ -456,13 +488,14 @@ Specialists may evolve faster than the Core.
 
 Core releases should be evaluated, versioned, reproducible, and reversible.
 
----
+______________________________________________________________________
 
 ## Failure is normal
 
 Permissionless nodes disappear.
 
-Laptops suspend. Phones leave Wi-Fi. Processes crash. Networks partition. Somebody eventually trips over a fiber.
+Laptops suspend. Phones leave Wi-Fi. Processes crash. Networks partition.
+Somebody eventually trips over a fiber.
 
 MORDECAI assumes failure rather than treating it as an exceptional event.
 
@@ -477,9 +510,10 @@ The runtime should support:
 - degraded execution;
 - worker reputation.
 
-A healthy distributed system is one that continues operating while individual pieces are misbehaving.
+A healthy distributed system is one that continues operating while individual
+pieces are misbehaving.
 
----
+______________________________________________________________________
 
 ## What MORDECAI is not
 
@@ -497,7 +531,7 @@ The resource network exists for one reason:
 
 **to operate and improve MORDECAI.**
 
----
+______________________________________________________________________
 
 ## Architecture
 
@@ -527,7 +561,7 @@ DISTRIBUTED EXECUTION FABRIC
 CPU / GPU / NPU / RAM / STORAGE / NETWORK
 ```
 
----
+______________________________________________________________________
 
 ## Development roadmap
 
@@ -606,38 +640,41 @@ Research and deploy:
 - anonymous accounting;
 - privacy-preserving model execution.
 
----
+______________________________________________________________________
 
 ## Current status
 
 **MORDECAI is currently an architecture and research project.**
 
-The protocol, Compute Credit accounting, privacy system, model architecture, verification methods, and implementation details are under active design.
+The protocol, Compute Credit accounting, privacy system, model architecture,
+verification methods, and implementation details are under active design.
 
-Nothing described here should be interpreted as a claim that the complete network already exists.
+Nothing described here should be interpreted as a claim that the complete
+network already exists.
 
 The initial engineering priority is intentionally less glamorous:
 
 > Make multiple machines on the Internet reliably behave like one AI.
 
-Once that works, we can argue with Byzantine nodes, cryptography, economics, mobile NPUs, and the rest of the distributed-systems zoo.
+Once that works, we can argue with Byzantine nodes, cryptography, economics,
+mobile NPUs, and the rest of the distributed-systems zoo.
 
----
+______________________________________________________________________
 
 ## Principles
 
 1. **The user buys intelligence, not hardware.**
-2. **Anyone should be able to contribute useful resources.**
-3. **The Core may be larger than any individual participant.**
-4. **Heterogeneous hardware is normal.**
-5. **Useful work must be verified.**
-6. **Privacy should come from architecture, not promises alone.**
-7. **Node failure is expected.**
-8. **Learning must be evaluated before reaching production.**
-9. **Blockchain stays outside the inference datapath.**
-10. **The network exists to create one shared intelligence.**
+1. **Anyone should be able to contribute useful resources.**
+1. **The Core may be larger than any individual participant.**
+1. **Heterogeneous hardware is normal.**
+1. **Useful work must be verified.**
+1. **Privacy should come from architecture, not promises alone.**
+1. **Node failure is expected.**
+1. **Learning must be evaluated before reaching production.**
+1. **Blockchain stays outside the inference datapath.**
+1. **The network exists to create one shared intelligence.**
 
----
+______________________________________________________________________
 
 ## Contributing
 
@@ -657,28 +694,29 @@ MORDECAI will need work across many areas:
 - security;
 - observability.
 
-Contribution guidelines and development environment documentation will be added as the implementation takes shape.
+Contribution guidelines and development environment documentation will be added
+as the implementation takes shape.
 
----
+______________________________________________________________________
 
 ## License
 
 License has not yet been selected.
 
-The project is intended to have a strong open-source component, but the exact licensing model for the protocol, node software, model code, weights, and related components must be defined separately.
+The project is intended to have a strong open-source component, but the exact
+licensing model for the protocol, node software, model code, weights, and
+related components must be defined separately.
 
----
+______________________________________________________________________
 
 ## Name
 
-**MORDECAI**
+The project name is **MORDECAI**.
 
-The name can also be read typographically as:
-
-**MORDEC·AI**
+The name can also be read typographically as **MORDEC·AI**.
 
 Project website: `mordecai.eu`
 
----
+______________________________________________________________________
 
 **MORDECAI — One intelligence. Powered by everyone.**
